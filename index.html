@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Помощник Повара</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Arial', sans-serif;
+      }
+      
+      /* Word Document Simulation Styles */
+      @media screen {
+        .word-page {
+          width: 210mm;
+          min-height: 297mm;
+          background: white;
+          box-shadow: 0 0 15px rgba(0,0,0,0.1);
+          margin: 0 auto;
+          padding: 20mm;
+          box-sizing: border-box;
+          color: black;
+        }
+      }
+
+      @media print {
+        @page {
+          size: A4;
+          margin: 10mm;
+        }
+        body, html, #root {
+          width: 100%;
+          height: auto;
+          margin: 0;
+          padding: 0;
+          background: white;
+          color: black;
+          overflow: visible !important;
+          display: block !important; /* Critical to prevent flex layout blocking printing */
+        }
+        
+        .no-print {
+          display: none !important;
+        }
+        
+        /* Reset flex containers to avoid cutting off content */
+        .min-h-screen, .flex-col, .flex-grow {
+            display: block !important;
+            height: auto !important;
+            min-height: 0 !important;
+        }
+        
+        /* But keep internal flex logic for components if needed, unless they are huge layout wrappers */
+        /* It is safer to reset the main app wrappers but let small components be */
+        main {
+            display: block !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .word-page {
+          width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          box-shadow: none !important;
+          border: none !important;
+          min-height: 0 !important;
+        }
+        
+        tr {
+          break-inside: avoid;
+        }
+        
+        button {
+            display: none !important;
+        }
+      }
+
+      /* Strict Table Styles */
+      .doc-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 1rem;
+        font-size: 11pt;
+        color: black;
+      }
+      .doc-table th, .doc-table td {
+        border: 1px solid black;
+        padding: 4px 8px;
+        text-align: left;
+        vertical-align: middle;
+      }
+      .doc-table th {
+        font-weight: bold;
+        text-align: center;
+        background-color: white !important; /* Removed Blue */
+        color: black !important; /* Enforced Black */
+        -webkit-print-color-adjust: exact;
+      }
+      .doc-table td {
+        color: #000000 !important;
+        background-color: white !important;
+        -webkit-text-fill-color: #000000 !important;
+        -webkit-print-color-adjust: exact;
+      }
+      .doc-table td * {
+        color: #000000 !important;
+      }
+      
+      .doc-table td.center {
+        text-align: center;
+      }
+      
+      .doc-title {
+        font-size: 14pt;
+        font-weight: bold;
+        margin-bottom: 4px;
+        color: black;
+      }
+      .doc-subtitle {
+        font-size: 12pt;
+        font-weight: bold;
+        margin-bottom: 16px;
+        color: black;
+      }
+      /* Clean Section Styles (No Banners) */
+      .doc-section-banner {
+        font-size: 12pt;
+        font-weight: bold;
+        margin-top: 16px;
+        background-color: white !important; /* Removed Blue */
+        color: black !important; /* Enforced Black */
+        padding: 4px 0;
+        display: block;
+        width: 100%;
+      }
+      .doc-info-banner {
+        font-size: 10pt;
+        font-style: italic;
+        background-color: white !important; /* Removed Blue */
+        color: black !important; /* Enforced Black */
+        padding: 2px 0;
+        margin-bottom: 8px;
+        display: block;
+        width: 100%;
+      }
+
+      .doc-h2 {
+        font-size: 12pt;
+        font-weight: bold;
+        margin-top: 16px;
+        margin-bottom: 8px;
+        color: black;
+      }
+      .doc-text {
+        font-size: 11pt;
+        line-height: 1.4;
+        color: black;
+      }
+      
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "xlsx": "https://esm.sh/xlsx@^0.18.5",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-stone-100">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
